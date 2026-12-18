@@ -7,7 +7,8 @@ then to maps of your own. You type ideas in plain English; the agent runs the to
 
 - A Windows 10 or 11 PC with **your own install of Unreal Gold** (or Unreal with Return to Na Pali), ideally with the
   OldUnreal 227 patch.
-- An AI coding agent: **Claude Code** (needs a paid Claude plan or an API account).
+- An AI coding agent: **Claude Code** (needs a paid Claude plan or an API account) or **Codex** (OpenAI). The
+  steps below use Claude Code; Codex works the same way.
 
 The floor plans only read your install. A generated map is written into your `Maps` folder. If you want to keep your
 install untouched, use a separate copy of Unreal for map building.
@@ -37,6 +38,9 @@ irm https://claude.ai/install.ps1 | iex
 
 Sign in when it asks. The [Claude Code page](https://claude.com/claude-code) has the details.
 
+Using **Codex** instead? Install it as OpenAI describes and open the toolkit folder in it; it reads `AGENTS.md`
+and the skills in `.agents/skills/`.
+
 ## 4. Open the toolkit and type /start
 
 In the desktop app, pick the toolkit folder as the project. On the command line:
@@ -54,6 +58,7 @@ Then type:
 
 The agent checks Python and the packages, finds your Unreal folder (or asks you for it) and draws a floor plan of
 NyLeve with its monsters, items, the level start and the exit. It asks before it installs anything.
+In Codex, type `$start` instead.
 
 ## 5. Try more
 
@@ -84,6 +89,7 @@ Every step also runs by hand. `python tools/start.py` checks your setup and prin
 ## Words you will see
 
 - **Agent**: an AI that can read files and run commands on your PC, with your permission.
-- **Skill**: a written recipe the agent follows, started with `/name` (`/start`, `/map-atlas`, `/map-gen`).
+- **Skill**: a written recipe the agent follows, started with `/name` (`/start`, `/map-atlas`, `/map-gen`),
+  or `$name` in Codex.
 - **T3D**: the text format of Unreal maps. The generator writes one, and UnrealEd builds it into a `.unr` map.
 - **config.json**: your local settings (where Unreal is installed). It stays on your PC.
