@@ -1,3 +1,5 @@
 {
-  "unrealRoot": "C:\\UnrealGold"
+  "unrealRoot": "C:\\UnrealGold",
+  "unrealizer": "C:\\Tools\\unrealizer\\unrealizer.exe",
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender\\blender.exe"
 }
