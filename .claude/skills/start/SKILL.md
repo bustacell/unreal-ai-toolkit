@@ -19,8 +19,14 @@ written into its `Maps` folder.
 
 Run `python tools/start.py` and read its output to the person in plain words.
 
-- `python` not found, or the Microsoft Store opens: Python is missing. Offer `winget install Python.Python.3.12`
-  (ask first), then tell them to close and reopen the terminal or the agent so the new PATH applies.
+- `python` not found, or the Microsoft Store opens: Python is missing. Install it for them; they should not have to
+  type anything. Say what it is and that it is free, ask once for Python and the packages together, then run
+  `winget install -e --id Python.Python.3.12 --source winget --scope user --accept-package-agreements --accept-source-agreements`
+  (only for this Windows user, no admin rights; the two last options accept the package's terms, so say that too).
+  This session does not see the new PATH yet. Don't make them restart now: use the full path
+  `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` wherever a guide says `python`, and say at the end that plain
+  `python` works once they reopen the agent. If winget is missing or fails, open https://www.python.org/downloads/ with
+  them and have them tick "Add python.exe to PATH" in the installer.
 - Missing packages: ask, then run `python -m pip install -r requirements.txt`.
 - `[found]`: show the path and ask whether it is their Unreal, then run the `--game` line it printed.
 - `[not found]`: ask where Unreal is installed (the folder with `System`, `Maps` and `Textures`). Never download

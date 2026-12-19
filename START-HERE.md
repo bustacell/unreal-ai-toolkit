@@ -18,19 +18,10 @@ install untouched, use a separate copy of Unreal for map building.
 Download the ZIP from the [latest release](../../releases/latest) and unzip it to a short path without spaces, for
 example `C:\UnrealToolkit`.
 
-## 2. Install Python
+## 2. Install Claude Code
 
-Open **PowerShell** (press Start, type `powershell`, press Enter) and run:
-
-```powershell
-winget install Python.Python.3.12
-```
-
-Close PowerShell and open it again afterwards, so Windows finds the new Python.
-
-## 3. Install Claude Code
-
-Get the Claude desktop app and use its **Code** tab, or install the command-line version in PowerShell:
+Get the Claude desktop app and use its **Code** tab, or install the command-line version: open **PowerShell**
+(press Start, type `powershell`, press Enter) and run:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
@@ -41,7 +32,7 @@ Sign in when it asks. The [Claude Code page](https://claude.com/claude-code) has
 Using **Codex** instead? Install it as OpenAI describes and open the toolkit folder in it; it reads `AGENTS.md`
 and the skills in `.agents/skills/`.
 
-## 4. Open the toolkit and type /start
+## 3. Open the toolkit and type /start
 
 In the desktop app, pick the toolkit folder as the project. On the command line:
 
@@ -56,11 +47,11 @@ Then type:
 /start
 ```
 
-The agent checks Python and the packages, finds your Unreal folder (or asks you for it) and draws a floor plan of
+The agent checks your PC, installs Python and its packages if they are missing, finds your Unreal folder (or asks you for it) and draws a floor plan of
 NyLeve with its monsters, items, the level start and the exit. It asks before it installs anything.
 In Codex, type `$start` instead.
 
-## 5. Try more
+## 4. Try more
 
 Some prompts to copy:
 
@@ -74,14 +65,15 @@ Map building opens UnrealEd for about a minute and closes it again. Keep UnrealE
 
 ## Without an agent
 
-Every step also runs by hand. `python tools/start.py` checks your setup and prints the next commands. The
+Every step also runs by hand. Install Python first (`winget install Python.Python.3.12` in PowerShell, then open a new
+PowerShell window). `python tools/start.py` checks your setup and prints the next commands. The
 [README](README.md) lists them all.
 
 ## When something goes wrong
 
 | Problem | Fix |
 | --- | --- |
-| `python` opens the Microsoft Store or is "not recognized" | Install Python (step 2), then close and reopen PowerShell. |
+| `python` opens the Microsoft Store or is "not recognized" | Type `/start`: the agent installs Python for you. Just installed? Close and reopen the agent or PowerShell once. |
 | "does not look like an Unreal folder" | Give the folder that contains `System`, `Maps` and `Textures`, not `System` itself. |
 | A map build hangs | Close UnrealEd and run it again. Only one UnrealEd may be open. |
 | The agent did something you did not want | Say so. It is your PC: ask it to undo, or to explain first and wait. |

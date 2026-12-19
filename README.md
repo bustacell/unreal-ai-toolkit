@@ -28,7 +28,7 @@ the UT99, UT2003 and UT2004 AI Toolkits but kept apart from them. Two modules:
 Made for Claude Code: the skills `/start`, `/map-atlas` and `/map-gen` (`.claude/skills/`) walk an agent through them.
 Also works with **Codex** ([AGENTS.md](AGENTS.md), skills in `.agents/skills/`): type `$start`.
 
-**New to coding agents?** Follow [START-HERE.md](START-HERE.md): install Python and Claude Code, open this folder
+**New to coding agents?** Follow [START-HERE.md](START-HERE.md): install Claude Code, open this folder
 and type `/start`. The agent checks your setup and draws your first floor plan with you. `python tools/start.py`
 runs the same check without an agent.
 
