@@ -107,6 +107,12 @@ exports are made from the game's own assets: keep them for your own projects, ne
 
 Maps convert; characters of a 227-patched Unreal Gold do not (an Unrealizer limit at version 0.3.32).
 
+## Tests
+
+```powershell
+python -m unittest discover -s tests      # made-up data, no game needed
+```
+
 ## Not done yet
 
 - Level split for maps with stacked rooms (most maps draw as one level).
