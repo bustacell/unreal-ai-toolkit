@@ -29,5 +29,9 @@ it at their repos.
 - T3D brush models must not be called `Model1` (that is the level BSP): `t3d.py` names them `GenBrushModelN`.
 - The default Unreal Gold folder has a space in its path; UnrealEd's `FILE=` stops at spaces, so the build saves to
   `..\Maps\<name>.unr` relative to `System`.
+- Bot film: `tools\mapgen\Film-Map.ps1` and the `/bot-film` skill, director package `unreal\DDFilm`
+  (`Build-DDFilm.ps1`, game closed; 227's ucc needs the full commandlet name `Editor.MakeCommandlet`). Takes use the
+  Direct3D 11 renderer (the window capture gets ~5 fps from OpenGL) and find the game by its `...ViewportWindow`
+  class (a start-up dialog comes first; the log is not flushed while the game runs).
 - Public edition: `tools\export_public.py <public clone> --commit` (see its docstring); `public\manifest.txt` and
   `public\overlay\` decide what goes out. Run `tools\check_private.py --dir` on the tree before every push.

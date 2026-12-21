@@ -14,7 +14,9 @@
 > not affiliated with or endorsed by Epic Games or OldUnreal. See [NOTICE.md](NOTICE.md).
 >
 > **Your install stays untouched** by the map atlas (it only reads). The map generator writes new maps into your
-> `Maps` folder: use a separate copy of Unreal if you want to keep yours clean.
+> `Maps` folder: use a separate copy of Unreal if you want to keep yours clean. The bot film adds its package
+> `DDFilm.u` and its own settings copies (`DDFilm.ini`, `DDFilmUser.ini`) to `System`; `Unreal.ini` and `User.ini`
+> are never changed.
 
 Tools for the original Unreal (Unreal Gold: Unreal and Return to Na Pali, OldUnreal patch 227), built the same way as
 the UT99, UT2003 and UT2004 AI Toolkits but kept apart from them. Two modules:
@@ -24,8 +26,11 @@ the UT99, UT2003 and UT2004 AI Toolkits but kept apart from them. Two modules:
   teleporters and bot paths. All 102 maps of Unreal Gold draw, plus a **campaign world map** that lays out the
   single-player levels in the order their exits lead.
 - **Map generation**: maps written as Python programs, built into playable `.unr` files through UnrealEd.
+- **Bot film**: bots filmed by an automatic director, on deathmatch maps against each other and on campaign levels
+  against the monsters, cut into a highlight reel.
 
-Made for Claude Code: the skills `/start`, `/map-atlas` and `/map-gen` (`.claude/skills/`) walk an agent through them.
+Made for Claude Code: the skills `/start`, `/map-atlas`, `/map-gen` and `/bot-film` (`.claude/skills/`) walk an agent
+through them.
 Also works with **Codex** ([AGENTS.md](AGENTS.md), skills in `.agents/skills/`): type `$start`.
 
 **New to coding agents?** Follow [START-HERE.md](START-HERE.md): install Claude Code, open this folder
@@ -90,6 +95,22 @@ through the command bar, runs the menu command Build > Build All with window mes
 the map and closes the editor. UnrealEd must be closed before a build. `map_check.py` also checks a built `.unr` for
 z-fighting.
 
+## Bot film
+
+```powershell
+.\tools\mapgen\Build-DDFilm.ps1                                          # once, with Unreal closed
+.\tools\mapgen\Film-Map.ps1 -Map SkyTown -Seconds 150 -Bots 5            # one take, the game takes the screen
+python tools\mapgen\film_pick.py reel.mp4 take1.mp4 take2.mp4 --seconds 60
+```
+
+`Film-Map.ps1` starts Unreal with the `DDFilm` package: a spectator director that cuts between first-person, chase,
+gliding and fixed TV-camera shots of whoever is fighting, while ffmpeg records the game window at 60 fps. `Dm*` maps
+run a deathmatch. Every other map runs **Bot Expedition**: the bots are one team, armed with a random weapon each,
+appear near groups of hostile monsters and hunt them; Nali and other peaceful creatures are left alone.
+`film_pick.py` cuts the best moments of several takes into one reel. Needs Unreal 227 (its Direct3D 11 renderer),
+ffmpeg 8 or newer and Python with `opencv-python`. `Unreal.ini` and `User.ini` stay untouched: takes run with copies.
+Details and traps: the `/bot-film` skill.
+
 ## Characters and maps to Blender (glTF)
 
 `tools\unrealizer.py` exports characters (with skeleton and every animation) and whole maps of your own Unreal install
@@ -116,4 +137,4 @@ python -m unittest discover -s tests      # made-up data, no game needed
 ## Not done yet
 
 - Level split for maps with stacked rooms (most maps draw as one level).
-- A camera flight through a map and bot films, as in the other toolkits.
+- A camera flight through a map, as in the other toolkits.

@@ -59,9 +59,11 @@ Some prompts to copy:
 - `/map-atlas Draw SkyTown and tell me where the Skaarj are and how to reach the exit.`
 - `/map-atlas Which Return to Na Pali level has the most monsters?`
 - `/map-gen Build a small Nali temple with a hidden armory and two Skaarj guarding the exit.`
+- `/bot-film Film five bots fighting their way through the Skaarj in SkyTown and cut a one-minute reel.`
 - `Something went wrong. Read the last error and fix it.`
 
-Map building opens UnrealEd for about a minute and closes it again. Keep UnrealEd closed while it runs.
+Map building opens UnrealEd for about a minute and closes it again. Keep UnrealEd closed while it runs. A bot film
+take runs the game in a window for a few minutes; leave the screen unlocked until it closes by itself.
 
 ## Without an agent
 
@@ -81,7 +83,7 @@ PowerShell window). `python tools/start.py` checks your setup and prints the nex
 ## Words you will see
 
 - **Agent**: an AI that can read files and run commands on your PC, with your permission.
-- **Skill**: a written recipe the agent follows, started with `/name` (`/start`, `/map-atlas`, `/map-gen`),
+- **Skill**: a written recipe the agent follows, started with `/name` (`/start`, `/map-atlas`, `/map-gen`, `/bot-film`),
   or `$name` in Codex.
 - **T3D**: the text format of Unreal maps. The generator writes one, and UnrealEd builds it into a `.unr` map.
 - **config.json**: your local settings (where Unreal is installed). It stays on your PC.
