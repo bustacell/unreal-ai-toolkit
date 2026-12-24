@@ -288,7 +288,8 @@ def read_map(path, cuts=None):
         if cls == 'LevelInfo' and e['size'] > 0 and not info:
             try:
                 p, _ = actor_props(pkg, e)
-                info = {k: p[k] for k in ('Title', 'Author', 'IdealPlayerCount', 'Song') if p.get(k)}
+                if not p.get('bDeleteMe'):
+                    info = {k: p[k] for k in ('Title', 'Author', 'IdealPlayerCount', 'Song') if p.get(k)}
             except Exception:
                 pass
         if cls in SKIP or e['size'] <= 0:
@@ -301,6 +302,8 @@ def read_map(path, cuts=None):
             props, _ = actor_props(pkg, e)
         except Exception:
             continue
+        if props.get('bDeleteMe'):
+            continue  # deleted by the mapper but still in the file: the game never shows it
         loc = props.get('Location')
         if loc is None:
             continue
