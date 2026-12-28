@@ -128,6 +128,16 @@ exports are made from the game's own assets: keep them for your own projects, ne
 
 Maps convert; characters of a 227-patched Unreal Gold do not (an Unrealizer limit at version 0.3.32).
 
+## A level from outside (X-ray)
+
+```
+blender -b --factory-startup -P tools\xray\xray.py -- SkyCaves output\skycaves.png
+blender -b --factory-startup -P tools\xray\xray.py -- SkyCaves output\skycaves.mp4 --seconds 12
+```
+
+Draws the real map with its own textures and light from anywhere: from outside with the rooms lying open, as a slow turn
+or along a stored camera move. Needs Blender, FFmpeg and a graphics card, not the running game. See `docs\XRAY.md`.
+
 ## Tests
 
 ```powershell

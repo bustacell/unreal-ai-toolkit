@@ -30,6 +30,10 @@ folder (`.\tools\mapgen\Build-DDFilm.ps1`, game closed), ffmpeg 8 or newer on PA
 4. **Reel.** `python tools\mapgen\film_pick.py reel.mp4 take1.mp4 take2.mp4 --seconds 60 --clip 4.5`
    Writes the reel (1920x1080, 60 fps, fades) and `reel_sheet.png`. Look at the sheet; rerun with other takes if
    clips show walls or nothing happening. Kills on camera raise a clip's score.
+5. **Before a film goes out** (a reel, or anything cut from it), check the finished file:
+   `python tools\flash_check.py reel.mp4` (too many flashes can trigger seizures) and, if it has sound,
+   `python tools\av_sync.py reel.mp4`. Exit code 1 = fix it first; 2 from `av_sync.py` = **not measured, not passed**.
+   What to do then, and tips for longer films: `docs/FINISH-A-FILM.md`.
 
 ## Bot Expedition
 

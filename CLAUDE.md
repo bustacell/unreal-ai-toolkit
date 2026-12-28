@@ -33,5 +33,7 @@ it at their repos.
   (`Build-DDFilm.ps1`, game closed; 227's ucc needs the full commandlet name `Editor.MakeCommandlet`). Takes use the
   Direct3D 11 renderer (the window capture gets ~5 fps from OpenGL) and find the game by its `...ViewportWindow`
   class (a start-up dialog comes first; the log is not flushed while the game runs).
+- X-ray (`tools\xray\`, `docs\XRAY.md`, shared with UT99): draws a whole level from outside in Blender's background mode.
+  Its reader is self-contained and handles both BSP layouts; it doesn't use `tools\atlas`.
 - Public edition: `tools\export_public.py <public clone> --commit` (see its docstring); `public\manifest.txt` and
   `public\overlay\` decide what goes out. Run `tools\check_private.py --dir` on the tree before every push.
