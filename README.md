@@ -140,6 +140,9 @@ or along a stored camera move. Needs Blender, FFmpeg and a graphics card, not th
 
 `python tools\xray\xray_spot.py` finds out where an old screenshot of a map was taken, so you can film the same view again.
 
+For matched shots with a staged runner or a trace in the game, see [Frame takes](docs/FRAME-TAKES.md).
+For the archive survey, cutaway renderer and remaster checks, see [Sightlines](docs/SIGHTLINES.md).
+
 ## Tests
 
 ```powershell
