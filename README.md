@@ -138,6 +138,8 @@ blender -b --factory-startup -P tools\xray\xray.py -- SkyCaves output\skycaves.m
 Draws the real map with its own textures and light from anywhere: from outside with the rooms lying open, as a slow turn
 or along a stored camera move. Needs Blender, FFmpeg and a graphics card, not the running game. See `docs\XRAY.md`.
 
+`python tools\xray\xray_spot.py` finds out where an old screenshot of a map was taken, so you can film the same view again.
+
 ## Tests
 
 ```powershell
